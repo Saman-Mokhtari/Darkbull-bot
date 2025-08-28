@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.log
+
+# Environments
+.env
+.venv/
+venv/
+ENV/
+env/
+
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Byte-compiled / cache
+*.pyc
+*.pyo
+*.pyd
+*.db
+
+# Logs
+*.log
+
+# DBs
+*.sqlite3
+
+# Pytest
+.cache/
+.pytest_cache/
+
+# Coverage reports
+htmlcov/
+.coverage
+coverage.xml
+*.cover
+*.py,cover
+
+# Migrations (optional)
+migrations/
+
+# Node (if frontend involved)
+node_modules/
+
+# Docker (optional)
+*.pid
+*.tar
+*.img
+
+# Secret files
+secrets.json
+config.json
+
+
+# Images
+app/images/

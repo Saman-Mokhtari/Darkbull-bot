@@ -1,0 +1,25 @@
+name: Auto Deploy Bot
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: SSH & Pull & Run Bot
+      uses: appleboy/ssh-action@v1.0.0
+      with:
+        host: ${{ secrets.SERVER_IP }}
+        username: ${{ secrets.SERVER_USER }}
+        key: ${{ secrets.SSH_PRIVATE_KEY }}
+        script: |
+          cd ~/darkbullbot/Darkbull-Fx-bot
+          git pull origin main
+          source venv/bin/activate
+          # اگر قبلاً tmux باز شده باشه، killش کن
+          tmux kill-session -t darkbull || true
+          # ساخت سشن جدید و اجرای بات
+          tmux new-session -d -s darkbull "python3 -m app.bot.main"
